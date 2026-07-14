@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutual Fund Leaderboard - Track Top Indian Mutual Funds</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-chart-line"></i>
+                <span>MF Leaderboard</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+                <li><a href="comparison.html">Compare</a></li>
+                <li><a href="#trending">Trending</a></li>
+                <li><a href="#news">News</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-icon" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="btn-primary">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search mutual funds..." autocomplete="off">
+            <button class="close-search" id="closeSearch">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Track India's Top Mutual Funds</h1>
+            <p>Real-time rankings, performance analytics, and smart comparison tools</p>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <i class="fas fa-building"></i>
+                    <h3 id="totalFunds">1,247</h3>
+                    <p>Funds Tracked</p>
+                </div>
+                <div class="stat-card positive">
+                    <i class="fas fa-arrow-trend-up"></i>
+                    <h3 id="positiveFunds">892</h3>
+                    <p>Positive Today</p>
+                </div>
+                <div class="stat-card negative">
+                    <i class="fas fa-arrow-trend-down"></i>
+                    <h3 id="negativeFunds">355</h3>
+                    <p>Negative Today</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3 id="lastUpdate">2 mins ago</h3>
+                    <p>Last Updated</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Summary -->
+    <section class="market-summary">
+        <div class="container">
+            <div class="section-header">
+                <h2>Daily Market Summary</h2>
+                <span class="date" id="currentDate"></span>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-card best">
+                    <div class="card-header">
+                        <span class="label">Best Performer</span>
+                        <span class="badge badge-success">Top Gainer</span>
+                    </div>
+                    <h3 class="fund-name">Quant Small Cap Fund</h3>
+                    <div class="fund-info">
+                        <span class="category">Small Cap</span>
+                        <span class="return positive">+8.45%</span>
+                    </div>
+                    <div class="nav-info">
+                        <span>NAV: ₹245.67</span>
+                    </div>
+                </div>
+
+                <div class="summary-card worst">
+                    <div class="card-header">
+                        <span class="label">Worst Performer</span>
+                        <span class="badge badge-danger">Top Loser</span>
+                    </div>
+                    <h3 class="fund-name">ABC Debt Fund</h3>
+                    <div class="fund-info">
+                        <span class="category">Debt</span>
+                        <span class="return negative">-2.15%</span>
+                    </div>
+                    <div class="nav-info">
+                        <span>NAV: ₹98.34</span>
+                    </div>
+                </div>
+
+                <div class="summary-card category-leader">
+                    <div class="card-header">
+                        <span class="label">Category Leader</span>
+                        <span class="badge badge-primary">Large Cap</span>
+                    </div>
+                    <h3 class="fund-name">ICICI Pru Bluechip Fund</h3>
+                    <div class="fund-info">
+                        <span class="category">Large Cap</span>
+                        <span class="return positive">+3.25%</span>
+                    </div>
+                    <div class="nav-info">
+                        <span>NAV: ₹189.23</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filters -->
+    <section class="categories">
+        <div class="container">
+            <h2>Browse by Category</h2>
+            <div class="category-grid">
+                <div class="category-card" data-category="small-cap">
+                    <div class="category-icon small-cap">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Small Cap</h3>
+                    <p class="count">124 Funds</p>
+                    <span class="avg-return positive">+12.5%</span>
+                </div>
+
+                <div class="category-card" data-category="mid-cap">
+                    <div class="category-icon mid-cap">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Mid Cap</h3>
+                    <p class="count">98 Funds</p>
+                    <span class="avg-return positive">+9.8%</span>
+                </div>
+
+                <div class="category-card" data-category="large-cap">
+                    <div class="category-icon large-cap">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Large Cap</h3>
+                    <p class="count">156 Funds</p>
+                    <span class="avg-return positive">+7.2%</span>
+                </div>
+
+                <div class="category-card" data-category="flexi-cap">
+                    <div class="category-icon flexi-cap">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                    <h3>Flexi Cap</h3>
+                    <p class="count">89 Funds</p>
+                    <span class="avg-return positive">+10.1%</span>
+                </div>
+
+                <div class="category-card" data-category="multi-cap">
+                    <div class="category-icon multi-cap">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3>Multi Cap</h3>
+                    <p class="count">67 Funds</p>
+                    <span class="avg-return positive">+8.9%</span>
+                </div>
+
+                <div class="category-card" data-category="elss">
+                    <div class="category-icon elss">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>ELSS</h3>
+                    <p class="count">45 Funds</p>
+                    <span class="avg-return positive">+11.3%</span>
+                </div>
+
+                <div class="category-card" data-category="index">
+                    <div class="category-icon index">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Index</h3>
+                    <p class="count">234 Funds</p>
+                    <span class="avg-return positive">+6.5%</span>
+                </div>
+
+                <div class="category-card" data-category="hybrid">
+                    <div class="category-icon hybrid">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Hybrid</h3>
+                    <p class="count">178 Funds</p>
+                    <span class="avg-return positive">+5.8%</span>
+                </div>
+
+                <div class="category-card" data-category="debt">
+                    <div class="category-icon debt">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Debt</h3>
+                    <p class="count">256 Funds</p>
+                    <span class="avg-return positive">+4.2%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Gainers & Losers -->
+    <section class="top-movers">
+        <div class="container">
+            <div class="movers-container">
+                <!-- Top Gainers -->
+                <div class="movers-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-arrow-up"></i> Top Gainers</h2>
+                        <a href="leaderboard.html" class="view-all">View All</a>
+                    </div>
+                    <div class="movers-list" id="topGainers">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+                <!-- Top Losers -->
+                <div class="movers-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-arrow-down"></i> Top Losers</h2>
+                        <a href="leaderboard.html" class="view-all">View All</a>
+                    </div>
+                    <div class="movers-list" id="topLosers">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section class="trending" id="trending">
+        <div class="container">
+            <h2>Trending Funds</h2>
+            <div class="trending-tabs">
+                <button class="tab-btn active" data-tab="fastest-rising">
+                    <i class="fas fa-fire"></i> Fastest Rising
+                </button>
+                <button class="tab-btn" data-tab="most-searched">
+                    <i class="fas fa-search"></i> Most Searched
+                </button>
+                <button class="tab-btn" data-tab="highest-momentum">
+                    <i class="fas fa-bolt"></i> Highest Momentum
+                </button>
+            </div>
+            <div class="trending-content" id="trendingContent">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Leaderboard Preview -->
+    <section class="leaderboard-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Overall Leaderboard</h2>
+                <a href="leaderboard.html" class="btn-primary">View Full Leaderboard</a>
+            </div>
+            <div class="table-container">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Fund Name</th>
+                            <th>Category</th>
+                            <th>NAV</th>
+                            <th>1D</th>
+                            <th>1W</th>
+                            <th>1M</th>
+                            <th>1Y</th>
+                            <th>Momentum</th>
+                            <th>Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardPreview">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news" id="news">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-newspaper"></i> Latest News & Updates</h2>
+            </div>
+            <div class="news-grid" id="newsGrid">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>MF Leaderboard</h3>
+                    <p>Track, analyze, and compare Indian mutual funds in real-time.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="leaderboard.html">Leaderboard</a></li>
+                        <li><a href="comparison.html">Compare Funds</a></li>
+                        <li><a href="#trending">Trending</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Small Cap</a></li>
+                        <li><a href="#">Large Cap</a></li>
+                        <li><a href="#">ELSS</a></li>
+                        <li><a href="#">Index Funds</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MF Leaderboard. All rights reserved.</p>
+                <p class="disclaimer">Disclaimer: Mutual Fund investments are subject to market risks. Please read all scheme related documents carefully.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/live-data.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

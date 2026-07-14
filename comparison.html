@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Mutual Funds - MF Leaderboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-chart-line"></i>
+                <span>MF Leaderboard</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="leaderboard.html">Leaderboard</a></li>
+                <li><a href="comparison.html" class="active">Compare</a></li>
+                <li><a href="index.html#trending">Trending</a></li>
+                <li><a href="index.html#news">News</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-icon"><i class="fas fa-search"></i></button>
+                <button class="btn-primary">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Smart Fund Comparison</h1>
+            <p>Compare multiple funds side-by-side to make informed investment decisions</p>
+        </div>
+    </section>
+
+    <!-- Fund Selector -->
+    <section class="fund-selector">
+        <div class="container">
+            <div class="selector-grid">
+                <div class="selector-card" data-slot="1">
+                    <div class="selector-header">
+                        <span>Fund 1</span>
+                        <button class="remove-btn" style="display: none;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="selector-content empty">
+                        <i class="fas fa-plus-circle"></i>
+                        <p>Select a fund</p>
+                        <button class="btn-outline select-fund-btn" data-slot="1">
+                            Choose Fund
+                        </button>
+                    </div>
+                </div>
+
+                <div class="selector-card" data-slot="2">
+                    <div class="selector-header">
+                        <span>Fund 2</span>
+                        <button class="remove-btn" style="display: none;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="selector-content empty">
+                        <i class="fas fa-plus-circle"></i>
+                        <p>Select a fund</p>
+                        <button class="btn-outline select-fund-btn" data-slot="2">
+                            Choose Fund
+                        </button>
+                    </div>
+                </div>
+
+                <div class="selector-card" data-slot="3">
+                    <div class="selector-header">
+                        <span>Fund 3</span>
+                        <button class="remove-btn" style="display: none;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="selector-content empty">
+                        <i class="fas fa-plus-circle"></i>
+                        <p>Select a fund (Optional)</p>
+                        <button class="btn-outline select-fund-btn" data-slot="3">
+                            Choose Fund
+                        </button>
+                    </div>
+                </div>
+
+                <div class="selector-card" data-slot="4">
+                    <div class="selector-header">
+                        <span>Fund 4</span>
+                        <button class="remove-btn" style="display: none;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="selector-content empty">
+                        <i class="fas fa-plus-circle"></i>
+                        <p>Select a fund (Optional)</p>
+                        <button class="btn-outline select-fund-btn" data-slot="4">
+                            Choose Fund
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="comparison-section" id="comparisonSection" style="display: none;">
+        <div class="container">
+            <!-- Quick Metrics Comparison -->
+            <div class="quick-compare">
+                <h2>Quick Comparison</h2>
+                <div class="compare-cards-grid" id="quickCompareGrid">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+
+            <!-- Returns Comparison Chart -->
+            <div class="comparison-chart-section">
+                <h2>Returns Comparison</h2>
+                <div class="chart-wrapper">
+                    <canvas id="returnsComparisonChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Detailed Comparison Table -->
+            <div class="detailed-comparison">
+                <h2>Detailed Comparison</h2>
+                <div class="table-container">
+                    <table class="comparison-table" id="comparisonTable">
+                        <thead>
+                            <tr>
+                                <th class="sticky-col">Parameter</th>
+                                <th id="fund1Header">Fund 1</th>
+                                <th id="fund2Header">Fund 2</th>
+                                <th id="fund3Header">Fund 3</th>
+                                <th id="fund4Header">Fund 4</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="section-header">
+                                <td colspan="5">Basic Information</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Fund Name</strong></td>
+                                <td id="name1"></td>
+                                <td id="name2"></td>
+                                <td id="name3"></td>
+                                <td id="name4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Category</strong></td>
+                                <td id="category1"></td>
+                                <td id="category2"></td>
+                                <td id="category3"></td>
+                                <td id="category4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Current NAV</strong></td>
+                                <td id="nav1"></td>
+                                <td id="nav2"></td>
+                                <td id="nav3"></td>
+                                <td id="nav4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>AUM</strong></td>
+                                <td id="aum1"></td>
+                                <td id="aum2"></td>
+                                <td id="aum3"></td>
+                                <td id="aum4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Expense Ratio</strong></td>
+                                <td id="expense1"></td>
+                                <td id="expense2"></td>
+                                <td id="expense3"></td>
+                                <td id="expense4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Launch Date</strong></td>
+                                <td id="launch1"></td>
+                                <td id="launch2"></td>
+                                <td id="launch3"></td>
+                                <td id="launch4"></td>
+                            </tr>
+
+                            <tr class="section-header">
+                                <td colspan="5">Returns</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>1 Day</strong></td>
+                                <td id="return1d_1"></td>
+                                <td id="return1d_2"></td>
+                                <td id="return1d_3"></td>
+                                <td id="return1d_4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>1 Week</strong></td>
+                                <td id="return1w_1"></td>
+                                <td id="return1w_2"></td>
+                                <td id="return1w_3"></td>
+                                <td id="return1w_4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>1 Month</strong></td>
+                                <td id="return1m_1"></td>
+                                <td id="return1m_2"></td>
+                                <td id="return1m_3"></td>
+                                <td id="return1m_4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>6 Months</strong></td>
+                                <td id="return6m_1"></td>
+                                <td id="return6m_2"></td>
+                                <td id="return6m_3"></td>
+                                <td id="return6m_4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>1 Year</strong></td>
+                                <td id="return1y_1"></td>
+                                <td id="return1y_2"></td>
+                                <td id="return1y_3"></td>
+                                <td id="return1y_4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>3 Years (CAGR)</strong></td>
+                                <td id="return3y_1"></td>
+                                <td id="return3y_2"></td>
+                                <td id="return3y_3"></td>
+                                <td id="return3y_4"></td>
+                            </tr>
+
+                            <tr class="section-header">
+                                <td colspan="5">Risk Metrics</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Risk Rating</strong></td>
+                                <td id="risk1"></td>
+                                <td id="risk2"></td>
+                                <td id="risk3"></td>
+                                <td id="risk4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Standard Deviation</strong></td>
+                                <td id="sd1"></td>
+                                <td id="sd2"></td>
+                                <td id="sd3"></td>
+                                <td id="sd4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Sharpe Ratio</strong></td>
+                                <td id="sharpe1"></td>
+                                <td id="sharpe2"></td>
+                                <td id="sharpe3"></td>
+                                <td id="sharpe4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Beta</strong></td>
+                                <td id="beta1"></td>
+                                <td id="beta2"></td>
+                                <td id="beta3"></td>
+                                <td id="beta4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Max Drawdown</strong></td>
+                                <td id="drawdown1"></td>
+                                <td id="drawdown2"></td>
+                                <td id="drawdown3"></td>
+                                <td id="drawdown4"></td>
+                            </tr>
+
+                            <tr class="section-header">
+                                <td colspan="5">AI Analysis</td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Momentum Score</strong></td>
+                                <td id="momentum1"></td>
+                                <td id="momentum2"></td>
+                                <td id="momentum3"></td>
+                                <td id="momentum4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Volatility</strong></td>
+                                <td id="volatility1"></td>
+                                <td id="volatility2"></td>
+                                <td id="volatility3"></td>
+                                <td id="volatility4"></td>
+                            </tr>
+                            <tr>
+                                <td class="sticky-col"><strong>Consistency Score</strong></td>
+                                <td id="consistency1"></td>
+                                <td id="consistency2"></td>
+                                <td id="consistency3"></td>
+                                <td id="consistency4"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fund Selection Modal -->
+    <div class="modal" id="fundSelectionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Fund</h3>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="fundSearchInput" placeholder="Search funds...">
+                </div>
+                <div class="fund-list" id="fundList">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 MF Leaderboard. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/comparison.js"></script>
+</body>
+</html>
